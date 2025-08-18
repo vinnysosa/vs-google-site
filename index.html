@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinny Sosa | AI-Forward MarTech Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #343a40;
+            --heading-color: #003366;
+            --accent-color: #0052cc;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 10px; /* Reduced padding */
+        }
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 40px 20px; /* Reduced padding */
+            /* Replace the URL below with your hero image URL */
+            background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(0, 82, 204, 0.8)), url('https://lh3.googleusercontent.com/pw/AP1GczMAoofCrdV-qa-25IoX8Ezn30RiKtMIx-hNMAAxjbgCsPBUt_7bXJ2r_007nxcfrMSXEm0qjYPDMQHRCjjsv9IbAPq1PZ7_9SKIQe8fQxJSbxJdgMyCgl0dS4tzisZhGLsKhxruwVV9HO38wXePFqboFw=w754-h754-s-no-gm?authuser=0') no-repeat center center;
+            background-size: cover;
+            color: white;
+            border-radius: 12px;
+            margin-bottom: 20px; /* Reduced margin */
+            animation: fadeIn 1s ease-in-out;
+            position: relative;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+        .hero h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin: 10px 0 30px 0;
+        }
+        /* --- Sections --- */
+        .section {
+            padding: 20px 0; /* Reduced padding */
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--heading-color);
+            margin-bottom: 30px; /* Reduced margin */
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* --- Cards --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        .card-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--heading-color);
+            margin: 0 0 10px 0;
+        }
+        /* --- Key Metrics --- */
+        .metric-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+        /* --- Quote Carousel --- */
+        .quote-carousel {
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-card {
+            text-align: center;
+            width: 100%;
+            display: none; /* Hide by default */
+            animation: fadeInQuote 0.7s ease-in-out;
+        }
+        .quote-card.active {
+            display: block; /* Show active card */
+        }
+        .quote-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        .quote-author {
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+        .carousel-dots {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .dot {
+            cursor: pointer;
+            height: 12px;
+            width: 12px;
+            margin: 0 5px;
+            background-color: #ccc;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+        .dot.active {
+            background-color: var(--accent-color);
+        }
+        /* --- CTA Section --- */
+        .cta-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .cta-btn:hover {
+            background: var(--heading-color);
+            transform: translateY(-3px);
+        }
+        /* --- LinkedIn Section --- */
+        .linkedin-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .linkedin-stat {
+            text-align: center;
+        }
+        .linkedin-post {
+            background-color: #f0f2f5;
+            padding: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+        /* --- Animations & Parallax --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInQuote {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.2rem; }
+            .section-title { font-size: 2rem; }
+            .linkedin-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="hero">
+            <!-- Replace the URL below with your profile picture URL -->
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczNyzDtWS6GhNoUj5JcnGp9-FvhNchm7KjnJfP1-lzk7OFcJl9tbw1Zisqs5VAv8HQancdKdY2pgijRDi5D2h2yD1a9xR3jxzMs8RNTmP4vaztRlrQqYCM8pfM3I3m007hmSOj9T07vbkjuJ4UiLLtZzmw=w754-h754-s-no-gm" alt="Vinny Sosa" class="profile-pic">
+            <h1>Vinny Sosa</h1>
+            <h2>AI-Forward Marketing Technology Leader</h2>
+            <p>I build intelligent, scalable systems that transform marketing operations and drive growth.</p>
+            <div class="cta-grid" style="margin-top: 30px;">
+                <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">View LinkedIn</a>
+                <a href="https://drive.google.com/file/d/1ZA6okFrpDuRfF5N6j9q2vUZfs3UDGB1Q/view?usp=sharing" class="cta-btn">Download Resume</a>
+                <a href="mailto:vinny.sosa@gmail.com" class="cta-btn">Email Me</a>
+                <a href="sms:9549523875" class="cta-btn">Text Me</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="metrics" class="section">
+                <h2 class="section-title">Key Wins &amp; Impact</h2>
+                <div class="card-grid">
+                    <div class="card" style="text-align:center;">
+                        <div class="metric-value">>95%</div>
+                        <h3>Reduction in Campaign Asset Creation Time</h3>
+                        <p>From 2+ weeks to 5 minutes using a custom generative AI tool.</p>
+                    </div>
+                    <div class="card" style="text-align:center;">
+                        <div class="metric-value">183%</div>
+                        <h3>Increase in AI Tool Adoption</h3>
+                        <p>Boosted usage from 30% to 85% among 150 marketers via a custom training academy.</p>
+                    </div>
+                    <div class="card" style="text-align:center;">
+                        <div class="metric-value">90%</div>
+                        <h3>Faster Sales & CS Outreach</h3>
+                        <p>Reduced personalized invitation prep time from 30 minutes to 2 minutes per customer.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="projects" class="section">
+                <h2 class="section-title">Signature AI Projects</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-icon">🚀</div>
+                        <h3>Marketing Kit Generator</h3>
+                        <p>An end-to-end generative AI solution that takes long-form content (blogs, webinars) and automatically produces a full suite of campaign assets, including ad copy, social posts, emails, and video scripts.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎓</div>
+                        <h3>Marketing AI Academy</h3>
+                        <p>A comprehensive enablement program designed to empower marketers with the skills and confidence to safely leverage AI. This successful initiative is now being scaled company-wide.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Session Valet</h3>
+                        <p>A semi-agentic AI tool that analyzes customer data to create hyper-personalized event invitation packages, complete with session recommendations aligned with customer goals and company upsell objectives.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="linkedin" class="section">
+                <h2 class="section-title">LinkedIn Insights</h2>
+                <div class="card-grid linkedin-grid">
+                    <div class="card linkedin-stat">
+                        <div class="metric-value">2,850+</div>
+                        <h3>Followers</h3>
+                        <p>A growing network of MarTech, AI, and operations professionals.</p>
+                    </div>
+                    <div class="card linkedin-post">
+                        <h3>On the Future of AI in Marketing:</h3>
+                        <p class="quote-text">"It is so important for businesses of all sizes to be considering how to make AI work for them. The real power isn't just in cost-cutting; it's in unlocking hyper-personalization at a scale we've never seen before."</p>
+                        <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn" style="padding: 8px 16px; font-size: 0.8rem;">Read More on LinkedIn</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="quote" class="section">
+                 <h2 class="section-title">What Others Say</h2>
+                 <div class="card">
+                    <div class="quote-carousel">
+                        <!-- Quotes will be injected here by JavaScript -->
+                    </div>
+                    <div class="carousel-dots"></div>
+                 </div>
+            </section>
+
+            <section id="contact" class="section">
+                <h2 class="section-title">Let's Connect</h2>
+                <div class="cta-grid">
+                    <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">View LinkedIn</a>
+                    <a href="https://drive.google.com/file/d/1ZA6okFrpDuRfF5N6j9q2vUZfs3UDGB1Q/view?usp=sharing" class="cta-btn">Download Resume</a>
+                    <a href="mailto:vinny.sosa@gmail.com" class="cta-btn">Email Me</a>
+                    <a href="sms:9549523875" class="cta-btn">Text Me</a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Quote Carousel ---
+            const quotes = [
+                { text: "Vinny is the system architect that you want on your team. He looks to the future to see upcoming issues with every integration and avoids them before laying down the first lines of code.", author: "– Marc Stone, Growth & Data @ Supabase" },
+                { text: "I rarely come across real talents who stand out like Vinny... His ability to handle multiple technologically challenging projects simultaneously was unlike any I've seen before.", author: "– Jeremy Schwartz, Global RevOps Marketing Leader" },
+                { text: "He is unafraid to take on complicated tasks, and he holds everyone around him to very high standards... I truly hope we have the opportunity to work together again.", author: "– Ken Williams, CEO @ DiveTeam" },
+                { text: "Vinny has been thoughtful, sharp, transparent, innovative and a true partner. His understanding of marketing, marketing operations, technology and the general MarTech partner landscape is extensive.", author: "– Trish Cremers, Principal CSM @ Adobe" },
+                { text: "Vinny is a very articulate, process-oriented yet strategic web strategy leader. There is no area that Vinny cannot jump in, investigate thoroughly, synthesize his research and then streamline and optimize...", author: "– Danielle Ross, VP Digital @ Vectra AI" }
+            ];
+
+            const carouselContainer = document.querySelector('.quote-carousel');
+            const dotsContainer = document.querySelector('.carousel-dots');
+            let currentQuoteIndex = 0;
+
+            quotes.forEach((quote, index) => {
+                const quoteEl = document.createElement('div');
+                quoteEl.classList.add('quote-card');
+                quoteEl.innerHTML = `<p class="quote-text">"${quote.text}"</p><p class="quote-author">${quote.author}</p>`;
+                carouselContainer.appendChild(quoteEl);
+
+                const dotEl = document.createElement('span');
+                dotEl.classList.add('dot');
+                dotEl.dataset.index = index;
+                dotsContainer.appendChild(dotEl);
+            });
+
+            const quoteElements = document.querySelectorAll('.quote-card');
+            const dotElements = document.querySelectorAll('.dot');
+
+            function showQuote(index) {
+                quoteElements.forEach(q => q.classList.remove('active'));
+                dotElements.forEach(d => d.classList.remove('active'));
+                quoteElements[index].classList.add('active');
+                dotElements[index].classList.add('active');
+                currentQuoteIndex = index;
+            }
+
+            dotsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('dot')) {
+                    showQuote(parseInt(e.target.dataset.index));
+                }
+            });
+            
+            setInterval(() => {
+                let nextIndex = (currentQuoteIndex + 1) % quotes.length;
+                showQuote(nextIndex);
+            }, 5000);
+
+            showQuote(0);
+
+            // --- Scroll Animations ---
+            const animatedElements = document.querySelectorAll('.card, .section-title, .linkedin-stat, .linkedin-post');
+            const intersectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        intersectionObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => {
+                intersectionObserver.observe(el);
+            });
+
+            // --- Parallax Effect on Hero ---
+            const hero = document.querySelector('.hero');
+            window.addEventListener('scroll', () => {
+                let offset = window.pageYOffset;
+                hero.style.backgroundPositionY = offset * 0.5 + 'px';
+            });
+
+            // --- Dynamic Height Adjustment for Embedding ---
+            function sendHeight() {
+                const height = document.body.scrollHeight;
+                // The targetOrigin '*' is not ideal for production, but necessary for the Google Sites sandbox
+                window.parent.postMessage({ type: 'resize', height: height }, '*');
+            }
+            window.addEventListener('load', sendHeight);
+            window.addEventListener('resize', sendHeight);
+            const mutationObserver = new MutationObserver(sendHeight);
+            mutationObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+        });
+    </script>
+
+</body>
+</html>
