@@ -192,6 +192,8 @@
             font-weight: 600;
             transition: background-color 0.3s ease, transform 0.3s ease;
             font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
         }
         .cta-btn:hover {
             background: var(--heading-color);
@@ -208,6 +210,28 @@
             background-color: #f0f2f5;
             padding: 20px;
             border-left: 4px solid var(--accent-color);
+        }
+        /* --- Cookie Banner --- */
+        #cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 33, 66, 0.95);
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            z-index: 1000;
+            font-size: 0.9rem;
+            display: none; /* Hidden by default */
+        }
+        #cookie-banner p {
+            margin: 0;
+            text-align: center;
         }
         /* --- Animations & Parallax --- */
         @keyframes fadeIn {
@@ -228,6 +252,9 @@
             .hero h2 { font-size: 1.2rem; }
             .section-title { font-size: 2rem; }
             .linkedin-grid { grid-template-columns: 1fr; }
+            #cookie-banner {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
@@ -329,6 +356,12 @@
         </main>
     </div>
 
+    <!-- Cookie Banner HTML -->
+    <div id="cookie-banner">
+        <p>This site uses Google Analytics to collect data about user activity for quality assurance. By clicking "Accept", you consent to this practice.</p>
+        <button id="accept-cookies" class="cta-btn">Accept</button>
+    </div>
+
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // --- Quote Carousel ---
@@ -417,12 +450,30 @@
             const trackableButtons = document.querySelectorAll('.cta-btn');
             trackableButtons.forEach(button => {
                 button.addEventListener('click', () => {
-                    const buttonText = button.textContent.trim();
-                    gtag('event', 'button_click', {
-                        'event_category': 'CTA',
-                        'event_label': buttonText
-                    });
+                    // Check if the button is the cookie accept button before tracking
+                    if(button.id !== 'accept-cookies') {
+                        const buttonText = button.textContent.trim();
+                        gtag('event', 'button_click', {
+                            'event_category': 'CTA',
+                            'event_label': buttonText
+                        });
+                    }
                 });
+            });
+
+            // --- Cookie Banner Logic ---
+            const cookieBanner = document.getElementById('cookie-banner');
+            const acceptButton = document.getElementById('accept-cookies');
+
+            // Show banner if consent has not been given
+            if (!localStorage.getItem('cookieConsentAccepted')) {
+                cookieBanner.style.display = 'flex';
+            }
+
+            // When user clicks accept, store consent and hide banner
+            acceptButton.addEventListener('click', () => {
+                localStorage.setItem('cookieConsentAccepted', 'true');
+                cookieBanner.style.display = 'none';
             });
         });
     </script>
