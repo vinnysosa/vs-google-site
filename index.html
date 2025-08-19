@@ -7,6 +7,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D11F075MTX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-D11F075MTX');
+    </script>
+
     <style>
         :root {
             --bg-color: #f8f9fa;
@@ -35,7 +46,7 @@
         .hero {
             text-align: center;
             padding: 40px 20px; /* Reduced padding */
-            /* Replace the URL below with your hero image URL */
+            /* User's hero image URL */
             background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(0, 82, 204, 0.8)), url('https://lh3.googleusercontent.com/pw/AP1GczMAoofCrdV-qa-25IoX8Ezn30RiKtMIx-hNMAAxjbgCsPBUt_7bXJ2r_007nxcfrMSXEm0qjYPDMQHRCjjsv9IbAPq1PZ7_9SKIQe8fQxJSbxJdgMyCgl0dS4tzisZhGLsKhxruwVV9HO38wXePFqboFw=w754-h754-s-no-gm?authuser=0') no-repeat center center;
             background-size: cover;
             color: white;
@@ -224,7 +235,7 @@
 
     <div class="container">
         <header class="hero">
-            <!-- Replace the URL below with your profile picture URL -->
+            <!-- User's profile picture URL -->
             <img src="https://lh3.googleusercontent.com/pw/AP1GczNyzDtWS6GhNoUj5JcnGp9-FvhNchm7KjnJfP1-lzk7OFcJl9tbw1Zisqs5VAv8HQancdKdY2pgijRDi5D2h2yD1a9xR3jxzMs8RNTmP4vaztRlrQqYCM8pfM3I3m007hmSOj9T07vbkjuJ4UiLLtZzmw=w754-h754-s-no-gm" alt="Vinny Sosa" class="profile-pic">
             <h1>Vinny Sosa</h1>
             <h2>AI-Forward Marketing Technology Leader</h2>
@@ -291,7 +302,7 @@
                     <div class="card linkedin-post">
                         <h3>On the Future of AI in Marketing:</h3>
                         <p class="quote-text">"It is so important for businesses of all sizes to be considering how to make AI work for them. The real power isn't just in cost-cutting; it's in unlocking hyper-personalization at a scale we've never seen before."</p>
-                        <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn" style="padding: 8px 16px; font-size: 0.8rem;">Read More on LinkedIn</a>
+                        <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">Read More on LinkedIn</a>
                     </div>
                 </div>
             </section>
@@ -395,13 +406,24 @@
             // --- Dynamic Height Adjustment for Embedding ---
             function sendHeight() {
                 const height = document.body.scrollHeight;
-                // The targetOrigin '*' is not ideal for production, but necessary for the Google Sites sandbox
                 window.parent.postMessage({ type: 'resize', height: height }, '*');
             }
             window.addEventListener('load', sendHeight);
             window.addEventListener('resize', sendHeight);
             const mutationObserver = new MutationObserver(sendHeight);
             mutationObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
+
+            // --- GA Event Tracking for Buttons ---
+            const trackableButtons = document.querySelectorAll('.cta-btn');
+            trackableButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const buttonText = button.textContent.trim();
+                    gtag('event', 'button_click', {
+                        'event_category': 'CTA',
+                        'event_label': buttonText
+                    });
+                });
+            });
         });
     </script>
 
