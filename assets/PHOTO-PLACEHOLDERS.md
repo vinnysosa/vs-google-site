@@ -1,15 +1,18 @@
-# Photo placeholders (replace before launch)
+# MAICON photos — processed Dec 8, 2026
 
-Source files were **not** available in the build environment at:
+**Originals (committed for safekeeping):** `assets/source/`
 
-- `~/workspace/user/media_library/image/vsosa-speaking-maicon2.jpg` (hero)
-- `~/workspace/user/media_library/image/vsosa-speaking-maicon.jpeg` (speaking section)
+| File | Role |
+|------|------|
+| `vsosa-speaking-maicon2-closeup.jpg` | Hero source |
+| `vsosa-speaking-maicon-wide.jpg` | Speaking & Press source |
 
-Current `hero-maicon.*` and `speaking-maicon.*` are solid-color stand-ins generated at build time.
+**Site assets:**
 
-**After upload, reprocess:**
+| Output | Processing |
+|--------|------------|
+| `hero-maicon.jpg` / `.webp` | Bottom ~20% cropped to remove MAICON watermark; max width 2400 (sources are 1024px wide — no upscale) |
+| `speaking-maicon.jpg` / `.webp` | Full frame, MAICON branding kept; max width 1600 |
+| `og-image.jpg` | 1200×630 center crop from processed hero |
 
-1. Hero: crop bottom to remove MAICON watermark; max width 2400px WebP ~82 quality + JPEG fallback → `hero-maicon.webp` / `hero-maicon.jpg`; refresh `og-image.jpg` (1200×630 crop).
-2. Speaking: max width 1600px WebP ~80 + JPEG → `speaking-maicon.webp` / `speaking-maicon.jpg`.
-
-Do not use either photo elsewhere on the page. No filters on the speaking wide shot (watermark may remain).
+If Vinny supplies higher-resolution originals (per build brief §4, up to 4384×2920), re-run the same steps from `assets/source/` and replace the processed files.
