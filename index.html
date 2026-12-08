@@ -1,482 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vinny Sosa | AI-Forward MarTech Leader</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-D11F075MTX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-D11F075MTX');
-    </script>
-
-    <style>
-        :root {
-            --bg-color: #f8f9fa;
-            --card-bg: #ffffff;
-            --text-color: #343a40;
-            --heading-color: #003366;
-            --accent-color: #0052cc;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.7;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 10px; /* Reduced padding */
-        }
-        /* --- Hero Section --- */
-        .hero {
-            text-align: center;
-            padding: 40px 20px; /* Reduced padding */
-            /* User's hero image URL */
-            background: linear-gradient(135deg, rgba(0, 51, 102, 0.8), rgba(0, 82, 204, 0.8)), url('https://lh3.googleusercontent.com/pw/AP1GczMAoofCrdV-qa-25IoX8Ezn30RiKtMIx-hNMAAxjbgCsPBUt_7bXJ2r_007nxcfrMSXEm0qjYPDMQHRCjjsv9IbAPq1PZ7_9SKIQe8fQxJSbxJdgMyCgl0dS4tzisZhGLsKhxruwVV9HO38wXePFqboFw=w754-h754-s-no-gm?authuser=0') no-repeat center center;
-            background-size: cover;
-            color: white;
-            border-radius: 12px;
-            margin-bottom: 20px; /* Reduced margin */
-            animation: fadeIn 1s ease-in-out;
-            position: relative;
-        }
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.3);
-            margin-bottom: 20px;
-        }
-        .hero h1 {
-            font-size: 3rem;
-            margin: 0;
-            font-weight: 700;
-        }
-        .hero h2 {
-            font-size: 1.5rem;
-            font-weight: 400;
-            opacity: 0.9;
-            margin: 10px 0 30px 0;
-        }
-        /* --- Sections --- */
-        .section {
-            padding: 20px 0; /* Reduced padding */
-            position: relative;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--heading-color);
-            margin-bottom: 30px; /* Reduced margin */
-            position: relative;
-        }
-        .section-title::after {
-            content: '';
-            width: 80px;
-            height: 4px;
-            background: var(--accent-color);
-            border-radius: 2px;
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        /* --- Cards --- */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            animation: slideUp 0.5s ease-out forwards;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-        }
-        .card-icon {
-            font-size: 3rem;
-            color: var(--accent-color);
-            margin-bottom: 15px;
-        }
-        .card h3 {
-            font-size: 1.5rem;
-            color: var(--heading-color);
-            margin: 0 0 10px 0;
-        }
-        /* --- Key Metrics --- */
-        .metric-value {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--accent-color);
-            margin-bottom: 5px;
-        }
-        /* --- Quote Carousel --- */
-        .quote-carousel {
-            position: relative;
-            overflow: hidden;
-        }
-        .quote-card {
-            text-align: center;
-            width: 100%;
-            display: none; /* Hide by default */
-            animation: fadeInQuote 0.7s ease-in-out;
-        }
-        .quote-card.active {
-            display: block; /* Show active card */
-        }
-        .quote-text {
-            font-style: italic;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-        .quote-author {
-            font-weight: 600;
-            color: var(--heading-color);
-        }
-        .carousel-dots {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .dot {
-            cursor: pointer;
-            height: 12px;
-            width: 12px;
-            margin: 0 5px;
-            background-color: #ccc;
-            border-radius: 50%;
-            display: inline-block;
-            transition: background-color 0.3s ease;
-        }
-        .dot.active {
-            background-color: var(--accent-color);
-        }
-        /* --- CTA Section --- */
-        .cta-grid {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-        .cta-btn {
-            display: inline-block;
-            background: var(--accent-color);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            font-size: 0.9rem;
-            border: none;
-            cursor: pointer;
-        }
-        .cta-btn:hover {
-            background: var(--heading-color);
-            transform: translateY(-3px);
-        }
-        /* --- LinkedIn Section --- */
-        .linkedin-grid {
-            grid-template-columns: 1fr 1fr;
-        }
-        .linkedin-stat {
-            text-align: center;
-        }
-        .linkedin-post {
-            background-color: #f0f2f5;
-            padding: 20px;
-            border-left: 4px solid var(--accent-color);
-        }
-        /* --- Cookie Banner --- */
-        #cookie-banner {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(0, 33, 66, 0.95);
-            color: white;
-            padding: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            z-index: 1000;
-            font-size: 0.9rem;
-            display: none; /* Hidden by default */
-        }
-        #cookie-banner p {
-            margin: 0;
-            text-align: center;
-        }
-        /* --- Animations & Parallax --- */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes fadeInQuote {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .hero h2 { font-size: 1.2rem; }
-            .section-title { font-size: 2rem; }
-            .linkedin-grid { grid-template-columns: 1fr; }
-            #cookie-banner {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vinny Sosa | AI-Forward MarTech Leader</title>
+  <meta name="description" content="Vinny Sosa — Director of Marketing Technology and AI Solutions Architect. 20+ years in MarTech, now shipping production AI: semantic search, transcription, answer bots, and personalized nurture for ServiceTitan Marketing.">
+  <link rel="canonical" href="https://vinny.sosa-life.com/">
+  <meta property="og:title" content="Vinny Sosa | AI-Forward MarTech Leader">
+  <meta property="og:description" content="Vinny Sosa — Director of Marketing Technology and AI Solutions Architect. 20+ years in MarTech, now shipping production AI: semantic search, transcription, answer bots, and personalized nurture for ServiceTitan Marketing.">
+  <meta property="og:image" content="https://vinny.sosa-life.com/assets/og-image.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vinny.sosa-life.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="#">Vinny Sosa</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">☰</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="#wins">Wins</a>
+        <a href="#projects">Projects</a>
+        <a href="#writing">Writing</a>
+        <a href="#speaking">Speaking</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn--primary" href="https://drive.google.com/file/d/18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA/view" target="_blank" rel="noopener noreferrer" data-track-resume data-resume-name="18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA">Download résumé (PDF)</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="container">
-        <header class="hero">
-            <!-- User's profile picture URL -->
-            <img src="https://lh3.googleusercontent.com/pw/AP1GczNyzDtWS6GhNoUj5JcnGp9-FvhNchm7KjnJfP1-lzk7OFcJl9tbw1Zisqs5VAv8HQancdKdY2pgijRDi5D2h2yD1a9xR3jxzMs8RNTmP4vaztRlrQqYCM8pfM3I3m007hmSOj9T07vbkjuJ4UiLLtZzmw=w754-h754-s-no-gm" alt="Vinny Sosa" class="profile-pic">
-            <h1>Vinny Sosa</h1>
-            <h2>AI-Forward Marketing Technology Leader</h2>
-            <p>I build intelligent, scalable systems that transform marketing operations and drive growth.</p>
-            <div class="cta-grid" style="margin-top: 30px;">
-                <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">View LinkedIn</a>
-                <a href="https://drive.google.com/file/d/1ZA6okFrpDuRfF5N6j9q2vUZfs3UDGB1Q/view?usp=sharing" class="cta-btn">Download Resume</a>
-                <a href="mailto:vinny.sosa@gmail.com" class="cta-btn">Email Me</a>
-                <a href="sms:9549523875" class="cta-btn">Text Me</a>
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero__media">
+        <picture>
+          <source srcset="/assets/hero-maicon.webp" type="image/webp">
+          <img src="/assets/hero-maicon.jpg" width="1024" height="544" alt="Vinny Sosa speaking on stage at MAICON 2026.">
+        </picture>
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+      <div class="hero__panel">
+        <h1 class="hero__name">Vinny Sosa</h1>
+        <p class="hero__title">Director of Marketing Technology | Business Systems and AI Solutions Architect</p>
+        <p class="hero__meta">Raleigh-Durham, NC · ServiceTitan · ClickUp · Citrix</p>
+        <div class="hero-ctas">
+          <a class="btn btn--outline-light" href="https://drive.google.com/file/d/18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA/view" target="_blank" rel="noopener noreferrer" data-track-resume data-resume-name="18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA">Download résumé (PDF)</a>
+          <a class="btn btn--outline-light" href="https://www.linkedin.com/in/vinnys/" target="_blank" rel="noopener noreferrer" data-track-linkedin>LinkedIn</a>
+          <a class="btn btn--outline-light" href="mailto:vinny.sosa@gmail.com" data-track-email>vinny.sosa@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="intro" class="intro">
+      <div class="container">
+        <h2 class="intro__heading">20+ years building MarTech strategy end to end — and now deploying AI that lets marketers ship in minutes what used to take weeks.</h2>
+        <p class="intro__body">A MarTech lead, not a developer: practical AI and vibe-coding experience that lets Marketing handle its most technical needs without depending on IT, Engineering, or contract developers. Recognized as a trusted advisor in the SmarterX AI Mastery User Community.</p>
+      </div>
+    </section>
+
+    <section id="wins" class="section">
+      <div class="container reveal">
+        <p class="section__label">Impact</p>
+        <h2 class="section__title">The numbers that changed the work</h2>
+        <div class="wins-grid">
+          <article class="win">
+            <p class="win__number">95%</p>
+            <p class="win__label">faster campaign asset creation.</p>
+            <p class="win__context">Marketing Kit Generator cut asset creation from 2+ weeks to 5 minutes.</p>
+          </article>
+          <article class="win">
+            <p class="win__number">183%</p>
+            <p class="win__label">lift in AI tool adoption.</p>
+            <p class="win__context">Marketing AI Academy took adoption from 30% to 85% across 150+ marketers.</p>
+          </article>
+          <article class="win">
+            <p class="win__number">90%</p>
+            <p class="win__label">faster outreach.</p>
+            <p class="win__context">Session Valet cut personalized event invitation creation from 30 minutes to 2 minutes per prospect.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container reveal">
+        <p class="section__label">Work</p>
+        <h2 class="section__title">Four systems, built and shipped</h2>
+        <div class="filter-bar" role="toolbar" aria-label="Filter projects">
+          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="ai-tools">AI tools</button>
+          <button type="button" class="filter-chip" data-filter="adoption">Adoption</button>
+          <button type="button" class="filter-chip" data-filter="search-data">Search &amp; data</button>
+        </div>
+        <div class="projects-grid">
+          <article class="card" data-project-category="search-data">
+            <h3>Marketing Mind</h3>
+            <p>ServiceTitan's internal AI search platform for approved marketing content. Sellers, marketers, and AI tools find proof points and verified customer quotes in seconds instead of hunting through Drive, Slack, and old decks.</p>
+            <p class="card__metrics">255 unique users by Aug 2026 (from 28 in Dec 2025) · 952 searches a month · 3,880 documents indexed across 7 trades and 7 products · 73% of AI-assisted searches went into a follow-up email.</p>
+            <p class="card__metrics">About 80–160 hours a month saved across users (estimate: 952 searches × 5–10 minutes of manual hunting avoided per search).</p>
+            <div class="card__tags">
+              <span class="tag">Vertex AI</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">Cloud Run</span>
+              <span class="tag">MCP server</span>
             </div>
-        </header>
+            <p class="card__status">Live in production. Built and run end to end by Vinny as sole developer.</p>
+          </article>
+          <article class="card" data-project-category="ai-tools">
+            <h3>VerbaScript</h3>
+            <p>Marketing's internal transcription portal. Turns long video and audio — customer stories, webinars, podcasts — into accurate, speaker-labeled, timestamped transcripts that feed Marketing Mind's verified quotes.</p>
+            <p class="card__metrics">97.45% word accuracy on the new transcription path, vs about 67% for the earlier app (measured on three human-checked recordings) · About 9.6× cheaper per premium video, about $0.50 vs about $4.50 (estimate) · About 1.5–3 hours of cleanup saved per recorded hour (estimate).</p>
+            <p class="card__metrics">$15,000 saved in 3 months.</p>
+            <div class="card__tags">
+              <span class="tag">Google Speech-to-Text</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">Cloud Run</span>
+            </div>
+            <p class="card__status">Live in production.</p>
+          </article>
+          <article class="card" data-project-category="adoption">
+            <h3>Eve, the Answer Bot (Marketing Answer Concierge)</h3>
+            <p>The Slack answer bot for ServiceTitan's Pantheon and Ignite customer conferences. Answers registration, hotel, session, and logistics questions with sources, tags the right Events owner when it doesn't know, and follows open questions until they're closed.</p>
+            <p class="card__metrics">'Not helpful' first answers fell from 37% to 9% · Right or usable answers rose from 62% to 77% · 741 questions handled across the 2026 conferences · 234 open-question items tracked, 112 reminders posted automatically.</p>
+            <p class="card__metrics">About 18 hours saved for the Events team over one month, and about 30–60 hours per conference season (estimates).</p>
+            <p class="card__metrics">Build effort cut from weeks (about 35,000 lines of code) to about a day on the Grok Bot platform.</p>
+            <div class="card__tags">
+              <span class="tag">Grok Bot</span>
+              <span class="tag">Slack</span>
+              <span class="tag">Confluence</span>
+            </div>
+            <p class="card__status">2026 conferences complete. 2027 Knowledge Plan ready; Pantheon 2027 is Sept 13–16 in Nashville.</p>
+          </article>
+          <article class="card" data-project-category="adoption">
+            <h3>Download Nurture Bot</h3>
+            <p>Replaces the one generic follow-up email content downloaders get today with a personalized 4-touch email path per qualified person — checked for fit, written for their trade, role, and download, and routed through human review before anything sends.</p>
+            <p class="card__metrics">Today's shared follow-up: about 10% opens, about 0% clicks, 1.35% unsubscribes per send · About 1% of downloaders request a demo on days 3–30.</p>
+            <p class="card__metrics">599 contacts and 632 download events processed in the first 2.3 weeks · 278 drafts written by Nov 19 · 44% of contacts in nurture, 39% stopped (customers, disqualified, already requested a demo), 17% paused.</p>
+            <p class="card__metrics">About 19–28 hours a week of writing capacity created (estimate — capacity created, not hours removed, since nobody writes these by hand today).</p>
+            <div class="card__tags">
+              <span class="tag">Grok Bot</span>
+              <span class="tag">HubSpot</span>
+              <span class="tag">Airtable</span>
+              <span class="tag">Snowflake</span>
+              <span class="tag">Marketing Mind</span>
+            </div>
+            <p class="card__status">In pilot — drafts in human review. Nothing has been sent yet; go-live is pending a scope decision, HubSpot setup, and a launch date.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <main>
-            <section id="metrics" class="section">
-                <h2 class="section-title">Key Wins &amp; Impact</h2>
-                <div class="card-grid">
-                    <div class="card" style="text-align:center;">
-                        <div class="metric-value">>95%</div>
-                        <h3>Reduction in Campaign Asset Creation Time</h3>
-                        <p>From 2+ weeks to 5 minutes using a custom generative AI tool.</p>
-                    </div>
-                    <div class="card" style="text-align:center;">
-                        <div class="metric-value">183%</div>
-                        <h3>Increase in AI Tool Adoption</h3>
-                        <p>Boosted usage from 30% to 85% among 150 marketers via a custom training academy.</p>
-                    </div>
-                    <div class="card" style="text-align:center;">
-                        <div class="metric-value">90%</div>
-                        <h3>Faster Sales & CS Outreach</h3>
-                        <p>Reduced personalized invitation prep time from 30 minutes to 2 minutes per customer.</p>
-                    </div>
-                </div>
-            </section>
-            
-            <section id="projects" class="section">
-                <h2 class="section-title">Signature AI Projects</h2>
-                <div class="card-grid">
-                    <div class="card">
-                        <div class="card-icon">🚀</div>
-                        <h3>Marketing Kit Generator</h3>
-                        <p>An end-to-end generative AI solution that takes long-form content (blogs, webinars) and automatically produces a full suite of campaign assets, including ad copy, social posts, emails, and video scripts.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🎓</div>
-                        <h3>Marketing AI Academy</h3>
-                        <p>A comprehensive enablement program designed to empower marketers with the skills and confidence to safely leverage AI. This successful initiative is now being scaled company-wide.</p>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon">🤖</div>
-                        <h3>Session Valet</h3>
-                        <p>A semi-agentic AI tool that analyzes customer data to create hyper-personalized event invitation packages, complete with session recommendations aligned with customer goals and company upsell objectives.</p>
-                    </div>
-                </div>
-            </section>
+    <section id="experience" class="section">
+      <div class="container reveal">
+        <p class="section__label">Background</p>
+        <h2 class="section__title">Experience</h2>
+        <ul class="timeline">
+          <li>
+            <strong>ServiceTitan</strong> — Sr. Marketing Technology &amp; AI Solutions Architect, Nov 2024–present
+          </li>
+          <li>
+            <strong>ClickUp</strong> — Head of Marketing Technology &amp; Operations, Feb 2022–Oct 2024
+          </li>
+          <li>
+            <strong>Etumos</strong> — Head of Technical Marketing Ops, Feb 2020–Apr 2022
+          </li>
+          <li>
+            <strong>Pennywise Marketer</strong> — Principal Consultant, Sep 2019–Apr 2021
+          </li>
+          <li>
+            <strong>Citrix</strong> — 1999–2019, ending as Director of Marketing Technology (2016–2019)
+          </li>
+        </ul>
+        <p class="timeline__sub" style="margin-top:24px">Management Information Systems, Rensselaer Polytechnic Institute, Troy, NY — coursework and Teaching Assistant work.</p>
+        <p class="timeline__sub">Certifications: Generative AI Leader (Google Cloud) · 6sense Administrator · Marketo Certified Expert · Workato Automation Pro I &amp; II.</p>
+      </div>
+    </section>
 
-            <section id="linkedin" class="section">
-                <h2 class="section-title">LinkedIn Insights</h2>
-                <div class="card-grid linkedin-grid">
-                    <div class="card linkedin-stat">
-                        <div class="metric-value">2,850+</div>
-                        <h3>Followers</h3>
-                        <p>A growing network of MarTech, AI, and operations professionals.</p>
-                    </div>
-                    <div class="card linkedin-post">
-                        <h3>On the Future of AI in Marketing:</h3>
-                        <p class="quote-text">"It is so important for businesses of all sizes to be considering how to make AI work for them. The real power isn't just in cost-cutting; it's in unlocking hyper-personalization at a scale we've never seen before."</p>
-                        <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">Read More on LinkedIn</a>
-                    </div>
-                </div>
-            </section>
+    <section id="writing" class="section">
+      <div class="container reveal">
+        <p class="section__label">Guides</p>
+        <h2 class="section__title">Writing</h2>
+        <p class="section__intro">I write things down because I like teaching. My favorite part of a session is watching someone's face change when a new idea clicks into place. These are the two guides that came out of that. Free to read — and I'm always glad to talk through them.</p>
+        <div class="writing-grid">
+          <article class="card writing-card">
+            <h3>"Driving AI Transformation: A Playbook for Leaders"</h3>
+            <p>How to lead AI adoption across your team without the hype: the people, process, and technology changes that actually stick.</p>
+            <a href="mailto:vinny.sosa@gmail.com?subject=Request%20a%20copy%3A%20Driving%20AI%20Transformation" data-track-guide data-guide-title="Driving AI Transformation: A Playbook for Leaders" data-track-email>Request a copy</a>
+          </article>
+          <article class="card writing-card">
+            <h3>"Stop Teaching AI and Start Inspiring It"</h3>
+            <p>How to get human-grade writing out of AI by giving it the right context — the 5-stage Editorial Relay I use with my own team.</p>
+            <a href="mailto:vinny.sosa@gmail.com?subject=Request%20a%20copy%3A%20Stop%20Teaching%20AI%20and%20Start%20Inspiring%20It" data-track-guide data-guide-title="Stop Teaching AI and Start Inspiring It" data-track-email>Request a copy</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <section id="quote" class="section">
-                 <h2 class="section-title">What Others Say</h2>
-                 <div class="card">
-                    <div class="quote-carousel">
-                        <!-- Quotes will be injected here by JavaScript -->
-                    </div>
-                    <div class="carousel-dots"></div>
-                 </div>
-            </section>
+    <section id="speaking" class="section">
+      <div class="container reveal speaking-layout">
+        <p class="section__label">Stage &amp; press</p>
+        <h2 class="section__title">Speaking &amp; Press</h2>
+        <article class="quote-feature">
+          <blockquote>"Have AI write and run the code while humans check the logic."</blockquote>
+          <cite>MarTech.org — <a href="https://martech.org/3-opportunities-to-close-the-ai-value-gap-in-marketing/" target="_blank" rel="noopener noreferrer">"3 opportunities to close the AI value gap in marketing"</a> (Mike Ruff's MAICON recap)</cite>
+        </article>
+        <figure class="speaking-photo">
+          <picture>
+            <source srcset="/assets/speaking-maicon.webp" type="image/webp">
+            <img src="/assets/speaking-maicon.jpg" width="1024" height="682" alt="Vinny Sosa presenting at MAICON 2026 in front of a live audience.">
+          </picture>
+          <figcaption>Speaking at MAICON 2026, Cleveland.</figcaption>
+        </figure>
+        <ul class="talk-list">
+          <li><strong>MAICON 2026</strong> — "A Beginner's Guide to Vibe Coding: Build for Your Business, Think Like an Engineer" (Oct 14, 2026), invited by the SmarterX AI Mastery User Community.</li>
+          <li><strong>Adobe Fearless Forum, Feb 2022</strong> — Marketo Engage data management; "What is a CDP and why should MOPs care."</li>
+          <li><strong>Etumos "Must Contain" podcast</strong> — "When it's Time to Set-Up a Customer Data Platform (CDP)."</li>
+        </ul>
+        <p>Recognized as a trusted advisor in the SmarterX AI Mastery User Community.</p>
+      </div>
+    </section>
 
-            <section id="contact" class="section">
-                <h2 class="section-title">Let's Connect</h2>
-                <div class="cta-grid">
-                    <a href="https://linkedin.com/in/vinnys" target="_blank" class="cta-btn">View LinkedIn</a>
-                    <a href="https://drive.google.com/file/d/1ZA6okFrpDuRfF5N6j9q2vUZfs3UDGB1Q/view?usp=sharing" class="cta-btn">Download Resume</a>
-                    <a href="mailto:vinny.sosa@gmail.com" class="cta-btn">Email Me</a>
-                    <a href="sms:9549523875" class="cta-btn">Text Me</a>
-                </div>
-            </section>
-        </main>
+    <section id="recommendations" class="section">
+      <div class="container reveal">
+        <p class="section__label">Recommendations</p>
+        <h2 class="section__title">What people I've worked with say</h2>
+        <p class="section__intro">From my LinkedIn recommendations.</p>
+        <div class="rec-grid">
+          <article class="card rec-card">
+            <blockquote>"Vinny is the system architect that you want on your team. He looks to the future to see upcoming issues with every integration and avoids them before laying down the first lines of code."</blockquote>
+            <footer><strong>Marc Stone</strong> Growth &amp; Data, Supabase — Aug 2022</footer>
+          </article>
+          <article class="card rec-card">
+            <blockquote>"Vinny was instrumental in my development at Etumos, both personally and with client work. He is one of the best mentors I have had the pleasure of working with."</blockquote>
+            <footer><strong>Christine Selvaggio</strong> RevOps &amp; Marketing Operations Leader — Aug 2022</footer>
+          </article>
+          <article class="card rec-card">
+            <blockquote>"Vinny is a formidable force to be reckoned with, and exactly the kind of person you want leading an initiative if you want it done thoroughly, correctly, efficiently and on time."</blockquote>
+            <footer><strong>Sydney Mulligan</strong> CRO, EMMIE; 4x Marketo Champion — Sep 2019</footer>
+          </article>
+          <article class="card rec-card">
+            <blockquote>"I rarely come across real talents who stand out like Vinny… As a team member or a leader, Vinny earns my highest recommendation."</blockquote>
+            <footer><strong>Jeremy Schwartz</strong> Principal Analyst, Demand &amp; ABM, Forrester — Jul 2019</footer>
+          </article>
+        </div>
+        <p style="margin-top:32px"><a href="https://www.linkedin.com/in/vinnys/" target="_blank" rel="noopener noreferrer" data-track-linkedin>More on LinkedIn</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container site-footer__grid">
+      <h2>Resume &amp; contact</h2>
+      <div class="footer-links">
+        <a class="btn btn--footer" href="https://drive.google.com/file/d/18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA/view" target="_blank" rel="noopener noreferrer" data-track-resume data-resume-name="18bCVLLz5_sI7PhTiS7IxQa_EJ1DlrDTA">Download résumé (PDF)</a>
+        <a href="https://www.linkedin.com/in/vinnys/" target="_blank" rel="noopener noreferrer" data-track-linkedin>LinkedIn</a>
+        <a href="mailto:vinny.sosa@gmail.com" data-track-email>vinny.sosa@gmail.com</a>
+        <span>954-952-3875</span>
+      </div>
     </div>
+  </footer>
 
-    <!-- Cookie Banner HTML -->
-    <div id="cookie-banner">
-        <p>This site uses Google Analytics to collect data about user activity for quality assurance. By clicking "Accept", you consent to this practice.</p>
-        <button id="accept-cookies" class="cta-btn">Accept</button>
-    </div>
+  <div id="cookie-notice" role="dialog" aria-live="polite" aria-label="Cookie notice">
+    <p>This site uses Google Analytics cookies to measure résumé downloads and link clicks. OK?</p>
+    <button type="button" class="btn btn--primary" id="cookie-ok">OK</button>
+  </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // --- Quote Carousel ---
-            const quotes = [
-                { text: "Vinny is the system architect that you want on your team. He looks to the future to see upcoming issues with every integration and avoids them before laying down the first lines of code.", author: "– Marc Stone, Growth & Data @ Supabase" },
-                { text: "I rarely come across real talents who stand out like Vinny... His ability to handle multiple technologically challenging projects simultaneously was unlike any I've seen before.", author: "– Jeremy Schwartz, Global RevOps Marketing Leader" },
-                { text: "He is unafraid to take on complicated tasks, and he holds everyone around him to very high standards... I truly hope we have the opportunity to work together again.", author: "– Ken Williams, CEO @ DiveTeam" },
-                { text: "Vinny has been thoughtful, sharp, transparent, innovative and a true partner. His understanding of marketing, marketing operations, technology and the general MarTech partner landscape is extensive.", author: "– Trish Cremers, Principal CSM @ Adobe" },
-                { text: "Vinny is a very articulate, process-oriented yet strategic web strategy leader. There is no area that Vinny cannot jump in, investigate thoroughly, synthesize his research and then streamline and optimize...", author: "– Danielle Ross, VP Digital @ Vectra AI" }
-            ];
-
-            const carouselContainer = document.querySelector('.quote-carousel');
-            const dotsContainer = document.querySelector('.carousel-dots');
-            let currentQuoteIndex = 0;
-
-            quotes.forEach((quote, index) => {
-                const quoteEl = document.createElement('div');
-                quoteEl.classList.add('quote-card');
-                quoteEl.innerHTML = `<p class="quote-text">"${quote.text}"</p><p class="quote-author">${quote.author}</p>`;
-                carouselContainer.appendChild(quoteEl);
-
-                const dotEl = document.createElement('span');
-                dotEl.classList.add('dot');
-                dotEl.dataset.index = index;
-                dotsContainer.appendChild(dotEl);
-            });
-
-            const quoteElements = document.querySelectorAll('.quote-card');
-            const dotElements = document.querySelectorAll('.dot');
-
-            function showQuote(index) {
-                quoteElements.forEach(q => q.classList.remove('active'));
-                dotElements.forEach(d => d.classList.remove('active'));
-                quoteElements[index].classList.add('active');
-                dotElements[index].classList.add('active');
-                currentQuoteIndex = index;
-            }
-
-            dotsContainer.addEventListener('click', (e) => {
-                if (e.target.classList.contains('dot')) {
-                    showQuote(parseInt(e.target.dataset.index));
-                }
-            });
-            
-            setInterval(() => {
-                let nextIndex = (currentQuoteIndex + 1) % quotes.length;
-                showQuote(nextIndex);
-            }, 5000);
-
-            showQuote(0);
-
-            // --- Scroll Animations ---
-            const animatedElements = document.querySelectorAll('.card, .section-title, .linkedin-stat, .linkedin-post');
-            const intersectionObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        intersectionObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            animatedElements.forEach(el => {
-                intersectionObserver.observe(el);
-            });
-
-            // --- Parallax Effect on Hero ---
-            const hero = document.querySelector('.hero');
-            window.addEventListener('scroll', () => {
-                let offset = window.pageYOffset;
-                hero.style.backgroundPositionY = offset * 0.5 + 'px';
-            });
-
-            // --- Dynamic Height Adjustment for Embedding ---
-            function sendHeight() {
-                const height = document.body.scrollHeight;
-                window.parent.postMessage({ type: 'resize', height: height }, '*');
-            }
-            window.addEventListener('load', sendHeight);
-            window.addEventListener('resize', sendHeight);
-            const mutationObserver = new MutationObserver(sendHeight);
-            mutationObserver.observe(document.body, { childList: true, subtree: true, attributes: true });
-
-            // --- GA Event Tracking for Buttons ---
-            const trackableButtons = document.querySelectorAll('.cta-btn');
-            trackableButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    // Check if the button is the cookie accept button before tracking
-                    if(button.id !== 'accept-cookies') {
-                        const buttonText = button.textContent.trim();
-                        gtag('event', 'button_click', {
-                            'event_category': 'CTA',
-                            'event_label': buttonText
-                        });
-                    }
-                });
-            });
-
-            // --- Cookie Banner Logic ---
-            const cookieBanner = document.getElementById('cookie-banner');
-            const acceptButton = document.getElementById('accept-cookies');
-
-            // Show banner if consent has not been given
-            if (!localStorage.getItem('cookieConsentAccepted')) {
-                cookieBanner.style.display = 'flex';
-            }
-
-            // When user clicks accept, store consent and hide banner
-            acceptButton.addEventListener('click', () => {
-                localStorage.setItem('cookieConsentAccepted', 'true');
-                cookieBanner.style.display = 'none';
-            });
-        });
-    </script>
-
+  <script src="/js/site-config.js"></script>
+  <script src="/js/main.js"></script>
 </body>
 </html>
