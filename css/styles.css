@@ -118,14 +118,14 @@ button:focus-visible {
   justify-content: center;
 }
 
-.site-nav a {
+.site-nav a:not(.btn) {
   color: var(--ink);
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
 }
 
-.site-nav a:hover {
+.site-nav a:not(.btn):hover {
   color: var(--accent);
 }
 
@@ -515,7 +515,7 @@ button:focus-visible {
   padding: 64px 0;
 }
 
-.site-footer a {
+.site-footer a:not(.btn) {
   color: #93c5fd;
 }
 
