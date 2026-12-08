@@ -146,15 +146,15 @@ button:focus-visible {
 }
 
 .btn--primary {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent);
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
 }
 
 .btn--primary:hover {
   background: #1e40af;
   border-color: #1e40af;
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn--outline-light {
@@ -170,8 +170,15 @@ button:focus-visible {
 }
 
 .btn--footer {
-  background: var(--accent);
-  color: #fff;
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.btn--footer:hover {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
 }
 
 .hero-ctas {
