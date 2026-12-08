@@ -4,15 +4,17 @@
 
 | File | Role |
 |------|------|
-| `vsosa-speaking-maicon2-closeup.jpg` | Hero source |
-| `vsosa-speaking-maicon-wide.jpg` | Speaking & Press source |
+| `vsosa-speaking-maicon2.jpeg` | Hero source (full resolution) |
+| `vsosa-speaking-maicon.jpeg` | Speaking & Press source (full resolution) |
+
+Legacy 1024px JPEGs (`*-closeup.jpg`, `*-wide.jpg`) are kept for reference only.
 
 **Site assets:**
 
 | Output | Processing |
 |--------|------------|
-| `hero-maicon.jpg` / `.webp` | Bottom ~20% cropped to remove MAICON watermark; max width 2400 (sources are 1024px wide — no upscale) |
-| `speaking-maicon.jpg` / `.webp` | Full frame, MAICON branding kept; max width 1600 |
+| `hero-maicon.jpg` / `.webp` | Bottom ~20% cropped to remove MAICON watermark; max width 2400, quality ~82 |
+| `speaking-maicon.jpg` / `.webp` | Full frame, MAICON branding kept; max width 1600, quality ~80 |
 | `og-image.jpg` | 1200×630 center crop from processed hero |
 
-If Vinny supplies higher-resolution originals (per build brief §4, up to 4384×2920), re-run the same steps from `assets/source/` and replace the processed files.
+Re-run processing from `assets/source/*.jpeg` when originals change (see repo `scripts/reprocess-maicon.py` if present).
