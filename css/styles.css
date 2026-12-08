@@ -620,7 +620,11 @@ button:focus-visible {
     display: none;
   }
   .hero__media img {
-    object-position: right center;
+    object-position: 25% center;
+  }
+  .speaking-photo {
+    margin-left: 0;
+    margin-right: 0;
   }
   .hero__panel {
     padding: 32px var(--pad-x);
